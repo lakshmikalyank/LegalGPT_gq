@@ -1,0 +1,38 @@
+# Render Blueprint for LegalGPT. A persistent disk requires a paid instance.
+services:
+  - type: web
+    name: legalgpt
+    runtime: python
+    plan: standard   # 2 GB RAM recommended for PyTorch embeddings + OCR (estimate)
+    buildCommand: >-
+      pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu &&
+      pip install -r requirements.txt &&
+      python -c "from app.services import rag_service as r; from config import Config; r.get_embedding_function(); [r._get_ocr_reader(l) for l in Config.OCR_LANGUAGE_GROUPS]"
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 300
+    disk:
+      name: legalgpt-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_SECRET_KEY
+        generateValue: true
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: DATABASE_URL
+        value: sqlite:////var/data/legalgpt.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: GENERATED_FOLDER
+        value: /var/data/generated_docs
+      - key: CHROMA_DB_DIR
+        value: /var/data/chroma_db
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_DEFAULT_SENDER
+        sync: false

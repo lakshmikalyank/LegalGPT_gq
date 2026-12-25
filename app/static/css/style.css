@@ -1,0 +1,1757 @@
+/* ==========================================================================
+   LegalGPT - Global Stylesheet
+   ========================================================================== */
+
+   :root {
+    /* ---- Existing layout tokens (unchanged) ---- */
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 76px;
+    --navbar-height: 64px;
+    --transition-speed: 0.25s;
+
+    /* ---- Existing colour tokens (names kept, values re-themed) ---- */
+    --sidebar-bg: #111827;
+    --sidebar-text: #AEB9C7;
+    --sidebar-text-active: #ffffff;
+    --sidebar-accent: #315B80;
+    --bg-light: #F5F7FA;
+    --card-radius: 8px;
+
+    /* ---- Design tokens: brand ---- */
+    --navy-900: #14263D;
+    --navy-800: #1B304A;
+    --blue-600: #315B80;
+    --blue-700: #264A68;
+    --blue-100: #DCE6F0;
+    --blue-50:  #EAF0F6;
+    --teal-600: #347C78;
+    --teal-700: #2A6663;
+    --teal-50:  #E4F0EF;
+    --gold-500: #B69A61;
+    --gold-50:  #F6F1E4;
+
+    /* ---- Design tokens: surfaces, text, borders ---- */
+    --surface: #FFFFFF;
+    --surface-alt: #EDF1F5;
+    --border: #DDE3EA;
+    --border-soft: #E3E8EE;
+    --border-input: #C9D1DA;
+    --text: #202D3B;
+    --text-secondary: #687586;
+    --text-muted: #8994A3;
+
+    /* ---- Design tokens: status ---- */
+    --success: #2F6B4F;  --success-bg: #EEF6F1;  --success-border: #BFDCCB;
+    --warning: #7A5A1E;  --warning-bg: #FBF5E6;  --warning-border: #E8D6A5;
+    --danger:  #A63D40;  --danger-bg:  #FBEEEE;  --danger-border:  #EBC9C9;
+    --info:    #264A68;  --info-bg:    #EAF0F6;  --info-border:    #C5D3E0;
+
+    /* ---- Design tokens: shape, depth, type ---- */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --shadow-sm: 0 1px 2px rgba(20, 38, 61, 0.06);
+    --shadow-md: 0 4px 12px rgba(20, 38, 61, 0.10);
+    --focus-ring: 0 0 0 3px rgba(49, 91, 128, 0.22);
+    --font-sans: 'Inter', 'Manrope', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-light);
+    color: #202D3B;
+    margin: 0;
+}
+
+/* ==========================================================================
+   App Layout
+   ========================================================================== */
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1050;
+    transition: width var(--transition-speed) ease,
+                transform var(--transition-speed) ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 22px 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar-brand i {
+    font-size: 1.5rem;
+    color: var(--sidebar-accent);
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 10px 12px;
+    margin: 0;
+    flex: 1;
+}
+
+.sidebar-nav li {
+    margin-bottom: 4px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-nav a i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.sidebar-nav a.active {
+    background-color: var(--sidebar-accent);
+    color: #fff;
+}
+
+.sidebar-footer {
+    padding: 16px 12px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #E59A9A;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.logout-link:hover {
+    background-color: rgba(229, 154, 154, 0.1);
+}
+
+/* ==========================================================================
+   Collapsed Sidebar - Desktop (icon-only rail)
+   ========================================================================== */
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.collapsed .sidebar-brand span,
+.sidebar.collapsed .sidebar-nav a span,
+.sidebar.collapsed .logout-link span {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar.collapsed .sidebar-nav a,
+.sidebar.collapsed .logout-link {
+    justify-content: center;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.sidebar.collapsed .sidebar-nav a i,
+.sidebar.collapsed .logout-link i {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Main Content
+   ========================================================================== */
+
+.main-content {
+    margin-left: calc(var(--sidebar-width) + 20px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left var(--transition-speed) ease;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: calc(var(--sidebar-collapsed-width) + 20px);
+}
+
+@media (min-width: 901px) {
+    .main-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+.top-navbar {
+    height: var(--navbar-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid #DDE3EA;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.btn-toggle-sidebar {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #33414F;
+    cursor: pointer;
+    margin-right: 16px;
+    padding: 8px;
+}
+
+.navbar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    font-size: 0.92rem;
+    color: #33414F;
+}
+
+.user-name i {
+    color: var(--sidebar-accent);
+    margin-right: 4px;
+}
+
+/* ==========================================================================
+   Mobile Responsive Sidebar
+   Below 900px, the sidebar becomes a full-width overlay drawer instead of
+   an icon-only rail: hidden off-screen by default, slides in as ".collapsed"
+   is toggled (same class/JS as desktop - only the CSS meaning changes).
+   Main content never shifts on mobile since the drawer floats above it.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: var(--sidebar-width);
+        transform: translateX(-100%);
+    }
+
+    /* On mobile, .collapsed means OPEN (slid into view). */
+    .sidebar.collapsed {
+        width: var(--sidebar-width);
+        transform: translateX(0);
+    }
+
+    /* Keep full sidebar text visible when open - no icon-only mode on mobile. */
+    .sidebar.collapsed .sidebar-brand span,
+    .sidebar.collapsed .sidebar-nav a span,
+    .sidebar.collapsed .logout-link span {
+        display: inline;
+    }
+
+    .sidebar.collapsed .sidebar-brand {
+        justify-content: flex-start;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .sidebar.collapsed .sidebar-nav a,
+    .sidebar.collapsed .logout-link {
+        justify-content: flex-start;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .sidebar.collapsed .sidebar-nav a i,
+    .sidebar.collapsed .logout-link i {
+        margin: 0;
+    }
+
+    /* Overlay drawer: content never shifts, open or closed. */
+    .main-content,
+    .sidebar.collapsed ~ .main-content {
+        margin-left: 0;
+    }
+
+    .top-navbar {
+        padding: 0 16px;
+    }
+
+    .btn-toggle-sidebar {
+        display: block;
+    }
+
+    .content-body {
+        padding: 20px 16px;
+    }
+}
+
+/* ==========================================================================
+   Small Mobile Screens
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 260px;
+    }
+
+    .top-navbar {
+        padding: 0 12px;
+    }
+
+    .navbar-title {
+        font-size: 1rem;
+    }
+
+    .navbar-user {
+        font-size: 0.8rem;
+    }
+
+    .content-body {
+        padding: 16px 12px;
+    }
+}
+
+/* ==========================================================================
+   Shared Components (used across dashboard, admin, generate, problem,
+   compare, search, profile and uploads pages — defined here, globally,
+   so every page that loads style.css renders them consistently)
+   ========================================================================== */
+
+.card-plain {
+    background: #ffffff;
+    border: 1px solid #E3E8EE;
+    border-radius: var(--card-radius);
+    box-shadow: 0 1px 2px rgba(20, 38, 61, 0.06);
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    padding: 22px;
+    box-shadow: 0 1px 2px rgba(20, 38, 61, 0.06);
+    border: 1px solid #E3E8EE;
+    height: 100%;
+}
+
+.stat-card .stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.stat-card .stat-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.stat-card .stat-label {
+    color: #687586;
+    font-size: 0.85rem;
+}
+
+.icon-blue { background-color: #EAF0F6; color: #315B80; }
+.icon-green { background-color: #E4F0EF; color: #347C78; }
+.icon-orange { background-color: #F6F1E4; color: #8A7240; }
+.icon-purple { background-color: #EDF1F5; color: #1B304A; }
+
+/* Dimming backdrop behind the mobile sidebar drawer (toggled by main.js). */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 38, 61, 0.5);
+    z-index: 1040;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+@media (min-width: 901px) {
+    .sidebar-backdrop,
+    .sidebar-backdrop.active {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Auth Pages (Login / Register)
+   ========================================================================== */
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #14263D 0%, #1B304A 100%);
+    padding: 20px;
+}
+
+.auth-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 12px 32px rgba(10, 20, 35, 0.28);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #14263D;
+    margin-bottom: 6px;
+}
+
+.auth-brand i {
+    color: var(--sidebar-accent);
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #687586;
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+}
+
+.flash-container {
+    max-width: 420px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+}
+
+
+/* ==========================================================================
+   Visual refinement layer (appended).
+   Colour / type / border / shadow only. No display, flex, grid, position,
+   overflow, z-index or sizing properties are changed here.
+   Bootstrap components are re-themed with compound selectors (.btn.btn-x)
+   so they win over Bootstrap regardless of stylesheet load order, and
+   without !important.
+   ========================================================================== */
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background-color: var(--blue-100);
+    color: var(--navy-900);
+}
+
+/* ---- Sidebar identity ---- */
+.sidebar-brand {
+    letter-spacing: -0.01em;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand i {
+    color: var(--gold-500);
+}
+
+.sidebar-nav a {
+    border-radius: var(--radius-sm);
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-nav a.active {
+    background-color: var(--blue-600);
+    box-shadow: inset 3px 0 0 var(--gold-500);
+    font-weight: 600;
+}
+
+.sidebar-nav a:focus-visible,
+.logout-link:focus-visible {
+    outline: 2px solid var(--gold-500);
+    outline-offset: -2px;
+}
+
+.logout-link {
+    border-radius: var(--radius-sm);
+}
+
+/* ---- Top navbar ---- */
+.top-navbar {
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-toggle-sidebar {
+    color: var(--navy-800);
+    border-radius: var(--radius-sm);
+}
+
+.btn-toggle-sidebar:hover {
+    background-color: var(--surface-alt);
+}
+
+.btn-toggle-sidebar:focus-visible {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 1px;
+}
+
+.navbar-title {
+    color: var(--navy-900);
+    letter-spacing: -0.01em;
+}
+
+.navbar-user {
+    color: var(--text-secondary);
+}
+
+.user-name i {
+    color: var(--blue-600);
+}
+
+/* ---- Page typography (scoped so headings on dark areas are untouched) ---- */
+.content-body h1,
+.content-body h2,
+.content-body h3,
+.content-body h4,
+.content-body h5,
+.content-body h6 {
+    color: var(--navy-900);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.content-body a:not([class]) {
+    color: var(--blue-600);
+}
+
+.content-body a:not([class]):hover {
+    color: var(--navy-800);
+}
+
+/* ---- Shared cards ---- */
+.card-plain,
+.stat-card {
+    border-color: var(--border);
+}
+
+.stat-card .stat-icon {
+    border-radius: var(--radius-md);
+}
+
+.stat-card .stat-value {
+    color: var(--navy-900);
+    letter-spacing: -0.02em;
+}
+
+.stat-card .stat-label {
+    color: var(--text-secondary);
+}
+
+/* ---- Auth pages ---- */
+.auth-wrapper {
+    background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%);
+}
+
+.auth-card {
+    box-shadow: inset 0 3px 0 var(--gold-500), 0 12px 32px rgba(10, 20, 35, 0.28);
+}
+
+.auth-brand {
+    color: var(--navy-900);
+    letter-spacing: -0.01em;
+}
+
+.auth-brand i {
+    color: var(--blue-600);
+}
+
+/* ---- Bootstrap: cards ---- */
+.card {
+    border-color: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.card > .card-header {
+    background-color: var(--surface);
+    border-bottom-color: var(--border-soft);
+    color: var(--navy-900);
+    font-weight: 600;
+}
+
+.card > .card-footer {
+    background-color: var(--surface-alt);
+    border-top-color: var(--border-soft);
+}
+
+/* ---- Bootstrap: forms ---- */
+.form-label {
+    color: #33414F;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.form-control,
+.form-select {
+    color: var(--text);
+    background-color: var(--surface);
+    border-color: var(--border-input);
+    border-radius: var(--radius-sm);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-control:hover:not(:disabled):not([readonly]),
+.form-select:hover:not(:disabled) {
+    border-color: #A9B5C2;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--text);
+    border-color: var(--blue-600);
+    box-shadow: var(--focus-ring);
+}
+
+.form-control:disabled,
+.form-select:disabled,
+.form-control[readonly] {
+    background-color: var(--surface-alt);
+    color: var(--text-secondary);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(166, 61, 64, 0.18);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--success);
+}
+
+.invalid-feedback {
+    color: var(--danger);
+}
+
+.valid-feedback {
+    color: var(--success);
+}
+
+.form-text {
+    color: var(--text-secondary);
+}
+
+.input-group-text {
+    background-color: var(--surface-alt);
+    border-color: var(--border-input);
+    color: var(--text-secondary);
+}
+
+.form-check-input {
+    border-color: var(--border-input);
+}
+
+.form-check-input:checked {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+}
+
+.form-check-input:focus {
+    border-color: var(--blue-600);
+    box-shadow: var(--focus-ring);
+}
+
+/* ---- Bootstrap: buttons ---- */
+.btn {
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.005em;
+}
+
+.btn:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+/* Primary action */
+.btn.btn-primary {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.btn.btn-primary:hover {
+    background-color: var(--blue-700);
+    border-color: var(--blue-700);
+    color: #ffffff;
+}
+
+.btn.btn-primary:active,
+.btn.btn-primary.active {
+    background-color: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #ffffff;
+}
+
+.btn.btn-primary:disabled,
+.btn.btn-primary.disabled {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+    color: #ffffff;
+}
+
+/* Secondary action */
+.btn.btn-secondary {
+    background-color: var(--surface-alt);
+    border-color: var(--border-input);
+    color: #33414F;
+}
+
+.btn.btn-secondary:hover {
+    background-color: #E1E7ED;
+    border-color: #B3BEC9;
+    color: var(--navy-900);
+}
+
+.btn.btn-secondary:active,
+.btn.btn-secondary.active {
+    background-color: #D5DDE5;
+    border-color: #A9B5C2;
+    color: var(--navy-900);
+}
+
+.btn.btn-secondary:disabled,
+.btn.btn-secondary.disabled {
+    background-color: var(--surface-alt);
+    border-color: var(--border-input);
+    color: #33414F;
+}
+
+/* Outline actions */
+.btn.btn-outline-primary {
+    color: var(--blue-600);
+    border-color: var(--blue-600);
+    background-color: transparent;
+}
+
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:active,
+.btn.btn-outline-primary.active {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.btn.btn-outline-primary:disabled,
+.btn.btn-outline-primary.disabled {
+    color: var(--blue-600);
+    border-color: var(--blue-600);
+    background-color: transparent;
+}
+
+.btn.btn-outline-secondary {
+    color: #33414F;
+    border-color: var(--border-input);
+    background-color: var(--surface);
+}
+
+.btn.btn-outline-secondary:hover,
+.btn.btn-outline-secondary:active,
+.btn.btn-outline-secondary.active {
+    background-color: var(--surface-alt);
+    border-color: #A9B5C2;
+    color: var(--navy-900);
+}
+
+.btn.btn-outline-secondary:disabled,
+.btn.btn-outline-secondary.disabled {
+    color: #33414F;
+    border-color: var(--border-input);
+    background-color: var(--surface);
+}
+
+/* Positive / confirm (teal, used sparingly) */
+.btn.btn-success {
+    background-color: var(--teal-600);
+    border-color: var(--teal-600);
+    color: #ffffff;
+}
+
+.btn.btn-success:hover,
+.btn.btn-success:active,
+.btn.btn-success.active {
+    background-color: var(--teal-700);
+    border-color: var(--teal-700);
+    color: #ffffff;
+}
+
+.btn.btn-success:disabled,
+.btn.btn-success.disabled {
+    background-color: var(--teal-600);
+    border-color: var(--teal-600);
+    color: #ffffff;
+}
+
+.btn.btn-outline-success {
+    color: var(--teal-600);
+    border-color: var(--teal-600);
+    background-color: transparent;
+}
+
+.btn.btn-outline-success:hover,
+.btn.btn-outline-success:active,
+.btn.btn-outline-success.active {
+    background-color: var(--teal-600);
+    border-color: var(--teal-600);
+    color: #ffffff;
+}
+
+/* Destructive */
+.btn.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn.btn-danger:hover,
+.btn.btn-danger:active,
+.btn.btn-danger.active {
+    background-color: #8C3033;
+    border-color: #8C3033;
+    color: #ffffff;
+}
+
+.btn.btn-danger:disabled,
+.btn.btn-danger.disabled {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn.btn-outline-danger {
+    color: var(--danger);
+    border-color: var(--danger);
+    background-color: transparent;
+}
+
+.btn.btn-outline-danger:hover,
+.btn.btn-outline-danger:active,
+.btn.btn-outline-danger.active {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+/* Warning / info */
+.btn.btn-warning {
+    background-color: var(--gold-500);
+    border-color: var(--gold-500);
+    color: #1B2433;
+}
+
+.btn.btn-warning:hover,
+.btn.btn-warning:active {
+    background-color: #A48A52;
+    border-color: #A48A52;
+    color: #1B2433;
+}
+
+.btn.btn-info {
+    background-color: var(--blue-50);
+    border-color: var(--info-border);
+    color: var(--info);
+}
+
+.btn.btn-info:hover,
+.btn.btn-info:active {
+    background-color: var(--blue-100);
+    border-color: #AFC2D4;
+    color: var(--navy-800);
+}
+
+/* Disabled (all variants) */
+.btn:disabled,
+.btn.disabled {
+    cursor: not-allowed;
+}
+
+/* Loading state: spinners inherit the button's text colour */
+.btn .spinner-border,
+.btn .spinner-grow {
+    color: currentColor;
+}
+
+/* ---- Bootstrap: tables ---- */
+.table {
+    color: var(--text);
+    border-color: var(--border-soft);
+}
+
+.table thead th {
+    background-color: var(--surface-alt);
+    color: #33414F;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--border);
+}
+
+.table > tbody > tr > td,
+.table > tbody > tr > th {
+    border-color: var(--border-soft);
+    vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-bg-state: #F0F4F8;
+}
+
+/* ---- Bootstrap: badges, alerts ---- */
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 4px;
+}
+
+.alert {
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+}
+
+.alert.alert-success {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success);
+}
+
+.alert.alert-danger {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+}
+
+.alert.alert-warning {
+    background-color: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning);
+}
+
+.alert.alert-info {
+    background-color: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info);
+}
+
+/* ---- Bootstrap: modals, dropdowns, tabs, pagination ---- */
+.modal-content {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 32px rgba(10, 20, 35, 0.22);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-soft);
+}
+
+.modal-title {
+    color: var(--navy-900);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.modal-footer {
+    border-top-color: var(--border-soft);
+    background-color: #FAFBFD;
+}
+
+.dropdown-menu {
+    border-color: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--surface-alt);
+    color: var(--navy-900);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.nav-tabs {
+    border-bottom-color: var(--border);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--navy-800);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--navy-900);
+    font-weight: 600;
+    border-color: var(--border) var(--border) var(--surface);
+}
+
+.nav-pills .nav-link {
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.page-link {
+    color: var(--blue-600);
+    border-color: var(--border);
+}
+
+.page-link:hover {
+    background-color: var(--surface-alt);
+    color: var(--navy-800);
+}
+
+.page-item.active .page-link {
+    background-color: var(--blue-600);
+    border-color: var(--blue-600);
+    color: #ffffff;
+}
+
+.progress {
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-sm);
+}
+
+.progress-bar {
+    background-color: var(--blue-600);
+}
+
+.spinner-border.text-primary {
+    color: var(--blue-600);
+}
+
+/* ---- Subtle scrollbars ---- */
+.chat-messages,
+.chat-doc-sidebar,
+.history-list,
+.cmp-card-body,
+.modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: #B9C4D0 transparent;
+}
+/* ==========================================================================\n   LegalGPT - restrained interaction and motion polish\n   Visual-only finishing layer: no layout, sizing or positioning changes.\n   ========================================================================== */
+:root {
+    --motion-fast: 150ms;
+    --motion-base: 220ms;
+    --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --shadow-hover: 0 8px 20px rgba(20, 38, 61, 0.12);
+}
+
+/* Softer, consistent shapes across shared surfaces and controls. */
+.card,
+.card-plain,
+.stat-card,
+.modal-content,
+.dropdown-menu {
+    border-radius: 10px;
+}
+
+.btn,
+.form-control,
+.form-select,
+.nav-pills .nav-link,
+.dropdown-item,
+.page-link,
+.sidebar-nav a,
+.logout-link,
+.btn-toggle-sidebar,
+.card-plain,
+.stat-card {
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--motion-ease);
+}
+
+.btn {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    border-radius: 8px;
+}
+
+.btn:active:not(:disabled):not(.disabled) {
+    transform: translateY(1px);
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    transition-property: color, background-color, border-color, box-shadow;
+}
+
+.sidebar-nav a,
+.logout-link,
+.btn-toggle-sidebar {
+    transition-property: color, background-color, box-shadow;
+}
+
+.sidebar-nav a:hover {
+    box-shadow: inset 3px 0 0 rgba(182, 154, 97, 0.55);
+}
+
+.card-plain,
+.stat-card {
+    transition-property: border-color, box-shadow;
+}
+
+a.card-plain:hover {
+    border-color: #C8D5E1;
+    box-shadow: var(--shadow-hover);
+}
+
+.dropdown-item,
+.page-link,
+.nav-pills .nav-link {
+    transition-property: color, background-color, border-color;
+}
+
+.progress {
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 360ms var(--motion-ease), background-color var(--motion-base) ease;
+}
+
+/* A restrained entrance used for newly rendered result and message cards. */
+@keyframes legalgpt-soft-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .main-content,
+    .sidebar-nav a,
+    .logout-link,
+    .btn-toggle-sidebar,
+    .btn,
+    .form-control,
+    .form-select,
+    .card-plain,
+    .stat-card,
+    .dropdown-item,
+    .page-link,
+    .nav-pills .nav-link,
+    .progress-bar {
+        transition-duration: 0.01ms;
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+    }
+}
+
+
+/* ==========================================================================
+   PROFESSIONAL POLISH LAYER
+   Palette: deep navy, steel blue, muted teal, restrained gold accent.
+   Motion: short, purposeful (state feedback + page entry) only.
+   ========================================================================== */
+:root {
+    --sidebar-bg: #111827;
+    --sidebar-accent: #2F5F8F;
+    --bg-light: #F4F6FA;
+    --card-radius: 10px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --gold-500: #B8975A;
+    --shadow-sm: 0 1px 3px rgba(15, 32, 56, 0.07);
+    --shadow-md: 0 6px 18px rgba(15, 32, 56, 0.10);
+    --shadow-lg: 0 14px 34px rgba(15, 32, 56, 0.16);
+    --focus-ring: 0 0 0 3px rgba(47, 95, 143, 0.25);
+    --ease: cubic-bezier(.2, .7, .3, 1);
+    --dur: 180ms;
+}
+
+body { -webkit-font-smoothing: antialiased; background: var(--bg-light); }
+
+/* Sidebar: solid navy, subtle depth, gold marker on active item */
+.sidebar {
+    background: #111827;
+    box-shadow: 2px 0 12px rgba(15, 32, 56, 0.18);
+}
+.sidebar-brand i { color: var(--gold-500); }
+.sidebar-nav a { border-radius: 8px; position: relative; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.sidebar-nav a:hover { background-color: rgba(255, 255, 255, 0.07); }
+.sidebar-nav a.active { background-color: rgba(47, 95, 143, 0.55); color: #fff; box-shadow: inset 3px 0 0 var(--gold-500); }
+
+/* Navbar */
+.top-navbar { background: #fff; border-bottom: 1px solid #DDE3EA; box-shadow: var(--shadow-sm); }
+.navbar-title { color: #14263D; font-weight: 600; }
+
+/* Cards */
+.card, .card-plain { border: 1px solid var(--border); border-radius: var(--card-radius); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.card:hover { box-shadow: var(--shadow-md); }
+.card > .card-header { background: #F8FAFC; border-bottom: 1px solid var(--border); font-weight: 600; color: #14263D; }
+
+/* Stat cards: clean with coloured left rule */
+.stat-card { border-radius: var(--card-radius); border-left: 4px solid var(--sidebar-accent); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card .stat-value { font-weight: 700; color: #14263D; }
+.stat-card .stat-label { text-transform: uppercase; letter-spacing: .5px; font-size: .74rem; }
+.stat-card .stat-icon { border-radius: 10px; }
+.icon-blue   { background: #DCE6F0 !important; color: #264A68 !important; }
+.icon-green  { background: #E4F0EF !important; color: #2A6663 !important; }
+.icon-orange { background: #F6F1E4 !important; color: #7A5A1E !important; }
+.icon-purple { background: #E6E9F2 !important; color: #3B4A73 !important; }
+
+/* Buttons: solid, confident, minimal motion */
+.btn { border-radius: 8px; font-weight: 600; transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform 120ms var(--ease); }
+.btn.btn-primary { background-color: #264A68; border-color: #264A68; color: #fff; box-shadow: 0 1px 2px rgba(15, 32, 56, .2); }
+.btn.btn-primary:hover { background-color: #1B3A55; border-color: #1B3A55; box-shadow: var(--shadow-md); }
+.btn:active:not(:disabled):not(.disabled) { transform: translateY(1px); }
+
+/* Forms */
+.form-control, .form-select { border-radius: 8px; border: 1px solid var(--border-input); transition: border-color var(--dur), box-shadow var(--dur); }
+.form-control:focus, .form-select:focus { border-color: var(--sidebar-accent); box-shadow: var(--focus-ring); }
+.form-label { font-weight: 600; color: #26384D; }
+
+/* Tables, badges, alerts */
+.table thead th { background: #F0F4F8; color: #33414F; text-transform: uppercase; font-size: .74rem; letter-spacing: .5px; border-bottom: 2px solid var(--border); }
+.table-hover > tbody > tr:hover > * { background-color: #F5F8FB; }
+.badge { border-radius: 6px; font-weight: 600; }
+.alert { border-radius: 8px; box-shadow: none; }
+
+/* Overlays */
+.modal-content { border: 0; border-radius: 12px; box-shadow: var(--shadow-lg); }
+.modal-header { background: #F8FAFC; }
+.modal.fade .modal-dialog { transition: transform 220ms var(--ease), opacity 220ms var(--ease); }
+.dropdown-menu { border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); }
+.nav-tabs .nav-link.active { color: #264A68; border-bottom: 3px solid var(--gold-500); font-weight: 600; }
+.nav-pills .nav-link { border-radius: 8px; }
+.nav-pills .nav-link.active { background-color: #264A68; color: #fff; }
+.page-item.active .page-link { background-color: #264A68; border-color: #264A68; }
+
+/* Progress: shows activity only while it is running */
+.progress { border-radius: 999px; background: #E3E8EE; }
+.progress-bar { background-color: #2F5F8F; transition: width .4s var(--ease); }
+.progress-bar.progress-bar-animated { animation-duration: 1s; }
+
+/* Login / auth */
+.auth-wrapper { background: linear-gradient(160deg, #0F2038 0%, #1B304A 100%); }
+.auth-card { border-radius: 12px; box-shadow: var(--shadow-lg); }
+.auth-brand i { color: var(--gold-500); }
+
+/* Entry animation: single gentle fade-up on page load */
+.content-body > * { animation: lg-fade-up 320ms var(--ease) both; }
+.content-body > *:nth-child(2) { animation-delay: 50ms; }
+.content-body > *:nth-child(3) { animation-delay: 100ms; }
+@keyframes lg-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* ==========================================================================
+   SECTION & STAT CARD REFINEMENT
+   ========================================================================== */
+.stat-card {
+    padding-top: 22px;
+    background: linear-gradient(180deg, #F7FAFD 0%, #FFFFFF 55%);
+    border: 1px solid #DDE3EA;
+    border-left: 4px solid #2F5F8F;
+}
+.stat-card:has(.icon-green)  { border-left-color: #347C78; background: linear-gradient(180deg, #F3F9F8 0%, #fff 55%); }
+.stat-card:has(.icon-purple) { border-left-color: #3B4A73; background: linear-gradient(180deg, #F5F6FA 0%, #fff 55%); }
+.stat-card:has(.icon-orange) { border-left-color: #B8975A; background: linear-gradient(180deg, #FBF8F0 0%, #fff 55%); }
+.stat-card .stat-icon { box-shadow: inset 0 0 0 1px rgba(15, 32, 56, .06); }
+.stat-card .stat-value { font-size: 2rem; line-height: 1.1; }
+.stat-card .stat-label { color: #5B6878; font-weight: 600; }
+
+/* Section header bars: light blue strip with navy accent rule */
+.card > .card-header,
+.plan-card-title,
+.analysis-card-header,
+.cmp-card-title {
+    background: linear-gradient(90deg, #EAF0F6 0%, #F7F9FC 100%);
+    border-left: 4px solid #264A68;
+    color: #14263D;
+}
+
+
+/* ==========================================================================
+   COMPONENT IDENTITY SYSTEM
+   Each component type gets its own accent so sections are told apart at a
+   glance. Same shape language everywhere; only the accent colour changes.
+     Blue   = official / reference      Teal   = analysis & insight
+     Navy   = steps & process           Gold   = laws & legal basis
+     Slate  = comparison                Red    = warnings & risk
+     Green  = recommendations & done    Grey   = disclaimers & notes
+   ========================================================================== */
+:root {
+    --c-official: #2F5F8F;  --c-official-bg: #EAF1F9;
+    --c-insight:  #347C78;  --c-insight-bg:  #E8F3F2;
+    --c-process:  #264A68;  --c-process-bg:  #E9EEF4;
+    --c-law:      #9A7B3F;  --c-law-bg:      #F8F3E6;
+    --c-compare:  #4A5A8A;  --c-compare-bg:  #ECEFF7;
+    --c-risk:     #A63D40;  --c-risk-bg:     #FBEEEE;
+    --c-ok:       #2F6B4F;  --c-ok-bg:       #EEF6F1;
+    --c-note:     #687586;  --c-note-bg:     #F4F6F9;
+}
+
+/* Shared structure for all section cards */
+.plan-card, .analysis-card, .cmp-card, .card {
+    --accent: var(--c-process);
+    --accent-bg: var(--c-process-bg);
+    border-top: 3px solid var(--accent);
+}
+.plan-card-title, .analysis-card-header, .cmp-card-title, .card > .card-header {
+    background: var(--accent-bg);
+    border-left: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, white);
+    color: #14263D;
+}
+
+/* Analysis cards: teal */
+.analysis-card { --accent: var(--c-insight); --accent-bg: var(--c-insight-bg); }
+
+/* Comparison cards: slate indigo */
+.cmp-card { --accent: var(--c-compare); --accent-bg: var(--c-compare-bg); }
+.cmp-ai-card { --accent: var(--c-insight); --accent-bg: var(--c-insight-bg); }
+
+/* Plan cards by content */
+.plan-card:has(.plan-steps)    { --accent: var(--c-process); --accent-bg: var(--c-process-bg); }
+.plan-card:has(.plan-laws)     { --accent: var(--c-law);     --accent-bg: var(--c-law-bg); }
+.plan-card:has(.plan-evidence) { --accent: var(--c-insight); --accent-bg: var(--c-insight-bg); }
+.plan-card:has(.plan-alert)    { --accent: var(--c-risk);    --accent-bg: var(--c-risk-bg); }
+.plan-card:has(.plan-links)    { --accent: var(--c-official); }
+
+/* Stat cards keep their own colours; align the tint with the system */
+.stat-card { border-top: 0; }
+
+/* Notices: each kind looks different */
+.plan-disclaimer, .analysis-disclaimer, .cmp-disclaimer {
+    background: var(--c-note-bg);
+    border: 1px dashed #B9C3CF;
+    border-left: 4px solid var(--c-note);
+    color: #4A5868;
+    font-size: .85rem;
+}
+.plan-disclaimer i, .analysis-disclaimer i, .cmp-disclaimer i {
+    color: #8A5A0A;
+    font-size: .95rem;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.plan-alert, .alert-danger { background: var(--c-risk-bg); border-color: #EBC9C9; box-shadow: inset 4px 0 0 var(--c-risk); }
+.plan-alert-title { color: var(--c-risk); font-weight: 700; }
+.analysis-truncation-warning, .summary-truncation-warning, .cmp-truncated {
+    background: #FBF5E6; border: 1px solid #E8D6A5; box-shadow: inset 4px 0 0 #D4A33A; color: #7A5A1E;
+}
+.cmp-recommendation { background: var(--c-ok-bg); border: 1px solid #BFDCCB; box-shadow: inset 4px 0 0 var(--c-ok); }
+
+/* Sub-headings inside cards */
+.content-body h6 { text-transform: uppercase; letter-spacing: .6px; font-size: .75rem; color: var(--c-process); }
+
+
+/* ==========================================================================
+   ROLE-BASED COLOUR SYSTEM FOR ACTIONS  (colour psychology)
+   --------------------------------------------------------------------------
+   Blue   = trust, general / primary actions (submit, send, save)
+   Teal   = calm, "bring something in" (upload, import)
+   Indigo = intelligence / AI work (analyze, ask AI, summarize)
+   Slate-violet = deliberation (compare)
+   Green  = go, success, "take away a result" (generate, download, confirm)
+   Amber  = caution (reset, retry, edit)
+   Red    = danger / irreversible (delete, remove, logout)
+   Neutral grey = low-priority (cancel, close, back)
+   Every button inherits --btn from its role; hover/active are derived.
+   Rules use `body` prefix so they win over older rules and Bootstrap.
+   ========================================================================== */
+:root {
+    --role-primary: #1F63C6;
+    --role-upload:  #0A6572;
+    --role-ai:      #5B4BC4;
+    --role-compare: #4F5FA0;
+    --role-success: #1E8A5A;
+    --role-warn:    #C98A12;
+    --role-warn-ink: #8A5A0A;
+    --role-danger:  #C23B3B;
+    --role-neutral: #5F6B7A;
+}
+
+body .btn {
+    --btn: var(--role-primary);
+    --btn-hover: color-mix(in srgb, var(--btn) 85%, black);
+    --btn-active: color-mix(in srgb, var(--btn) 70%, black);
+    --btn-soft: color-mix(in srgb, var(--btn) 10%, white);
+    border-radius: 8px;
+    font-weight: 600;
+    padding-inline: 1.05rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* Bootstrap variants → roles */
+body .btn.btn-primary   { --btn: var(--role-primary); }
+body .btn.btn-success   { --btn: var(--role-success); }
+body .btn.btn-danger    { --btn: var(--role-danger); }
+body .btn.btn-warning   { --btn: var(--role-warn); }
+body .btn.btn-info      { --btn: var(--role-upload); }
+body .btn.btn-secondary,
+body .btn.btn-outline-secondary { --btn: var(--role-neutral); }
+body .btn.btn-outline-success   { --btn: var(--role-success); }
+body .btn.btn-outline-danger    { --btn: var(--role-danger); }
+body .btn.btn-outline-primary   { --btn: var(--role-primary); }
+
+/* Context roles by icon (Bootstrap Icons) – works with no HTML changes */
+body .btn:has(.bi-upload, .bi-cloud-upload, .bi-file-earmark-arrow-up, .bi-folder-plus, .bi-plus-circle, .bi-paperclip) { --btn: var(--role-upload); }
+body .btn:has(.bi-search, .bi-clipboard-data, .bi-graph-up, .bi-stars, .bi-magic, .bi-lightning, .bi-lightbulb, .bi-card-text, .bi-robot, .bi-cpu) { --btn: var(--role-ai); }
+body .btn:has(.bi-arrow-left-right, .bi-columns-gap, .bi-intersect, .bi-layout-split, .bi-diagram-2) { --btn: var(--role-compare); }
+body .btn:has(.bi-download, .bi-file-earmark-pdf, .bi-file-earmark-check, .bi-check-circle, .bi-check2, .bi-file-earmark-text, .bi-printer) { --btn: var(--role-success); }
+body .btn:has(.bi-trash, .bi-trash3, .bi-x-circle, .bi-exclamation-triangle) { --btn: var(--role-danger); }
+body .btn:has(.bi-pencil, .bi-pencil-square) { --btn: var(--role-warn); }
+body .btn:has(.bi-arrow-clockwise, .bi-arrow-counterclockwise) { --btn: var(--role-warn-ink); }
+body .btn:has(.bi-x-lg, .bi-arrow-left, .bi-chevron-left) { --btn: var(--role-neutral); }
+body .btn[data-bs-dismiss="modal"] { --btn: var(--role-neutral); }
+
+/* Solid buttons */
+body .btn.btn-primary, body .btn.btn-success, body .btn.btn-danger, body .btn.btn-info,
+body .btn:not([class*="btn-outline"]):not(.btn-secondary):not(.btn-light):not(.btn-link):not(.btn-toggle-sidebar):not(.btn-close):not(.btn-warning):has(.bi) {
+    background-color: var(--btn);
+    border: 1px solid var(--btn);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(15, 32, 56, .18), 0 4px 10px color-mix(in srgb, var(--btn) 28%, transparent);
+}
+body .btn.btn-primary:hover, body .btn.btn-success:hover, body .btn.btn-danger:hover, body .btn.btn-info:hover,
+body .btn:not([class*="btn-outline"]):not(.btn-secondary):not(.btn-light):not(.btn-link):not(.btn-toggle-sidebar):not(.btn-close):not(.btn-warning):has(.bi):hover {
+    background-color: var(--btn-hover);
+    border-color: var(--btn-hover);
+    color: #fff;
+}
+body .btn.btn-primary:active, body .btn.btn-success:active, body .btn.btn-danger:active, body .btn.btn-info:active {
+    background-color: var(--btn-active);
+    border-color: var(--btn-active);
+}
+
+/* Warning keeps dark text for contrast */
+body .btn.btn-warning { background-color: var(--btn); border-color: var(--btn); color: #1F2937; }
+body .btn.btn-warning:hover { background-color: var(--btn-hover); border-color: var(--btn-hover); color: #fff; }
+
+/* Secondary + outline buttons: quiet by design, colour appears on hover */
+body .btn.btn-secondary { background-color: #EEF1F5; border: 1px solid #CBD3DD; color: #33414F; box-shadow: none; }
+body .btn.btn-secondary:hover { background-color: #E1E7ED; border-color: #AEB9C6; color: #14263D; }
+body .btn[class*="btn-outline"] { background-color: #fff; border: 1.5px solid var(--btn); color: var(--btn); box-shadow: none; }
+body .btn[class*="btn-outline"]:hover { background-color: var(--btn); border-color: var(--btn); color: #fff; }
+body .btn.btn-outline-secondary { border-color: #CBD3DD; color: #44525F; }
+body .btn.btn-outline-secondary:hover { background-color: #EEF1F5; border-color: #AEB9C6; color: #14263D; }
+
+body .btn:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn) 32%, transparent); outline: none; }
+body .btn:hover:not(:disabled):not(.disabled) { transform: translateY(-1px); }
+body .btn:active:not(:disabled):not(.disabled) { transform: translateY(0); }
+body .btn:disabled, body .btn.disabled { opacity: .55; box-shadow: none; transform: none; }
+
+/* ---- Sidebar: coherent pastel palette, one colour per destination ---- */
+.sidebar-nav a i { transition: color .15s ease; }
+.sidebar-nav a[href*="dashboard"] i { color: #8AB4F8; }
+.sidebar-nav a[href*="upload"] i    { color: #5ED3C8; }
+.sidebar-nav a[href*="chat"] i      { color: #B4A7F5; }
+.sidebar-nav a[href*="generate"] i  { color: #86E0A8; }
+.sidebar-nav a[href*="analy"] i     { color: #C4B5FD; }
+.sidebar-nav a[href*="compar"] i    { color: #9DB0EE; }
+.sidebar-nav a[href*="problem"] i,
+.sidebar-nav a[href*="plan"] i      { color: #F6B37A; }
+.sidebar-nav a[href*="search"] i,
+.sidebar-nav a[href*="advocate"] i  { color: #F5A9B8; }
+.sidebar-nav a[href*="summar"] i,
+.sidebar-nav a[href*="document"] i  { color: #F5A9B8; }
+.sidebar-nav a[href*="admin"] i     { color: #F2D27A; }
+.sidebar-nav a.active i, .sidebar-nav a:hover i { color: #fff; }
+.sidebar-nav a.active { background: rgba(255, 255, 255, .10); box-shadow: inset 3px 0 0 #8AB4F8; }
+
+/* ---- Stat card icons: colour tells the category ---- */
+.icon-blue   { background: #DCEAFB !important; color: #1F63C6 !important; }
+.icon-green  { background: #DDF3E8 !important; color: #1E8A5A !important; }
+.icon-orange { background: #FDEFD3 !important; color: #B7791F !important; }
+.icon-purple { background: #E8E4FA !important; color: #5B4BC4 !important; }
+.stat-card { border-left-color: #1F63C6; }
+.stat-card:has(.icon-green)  { border-left-color: #1E8A5A; background: linear-gradient(180deg, #F2FAF6, #fff 55%); }
+.stat-card:has(.icon-purple) { border-left-color: #5B4BC4; background: linear-gradient(180deg, #F6F4FD, #fff 55%); }
+.stat-card:has(.icon-orange) { border-left-color: #D69A2D; background: linear-gradient(180deg, #FEF8EA, #fff 55%); }
+.stat-card:has(.icon-blue)   { background: linear-gradient(180deg, #F2F7FE, #fff 55%); }
+
+/* ---- Badges by meaning ---- */
+.badge.bg-primary   { background-color: #DCEAFB !important; color: #174A94 !important; }
+.badge.bg-success   { background-color: #DDF3E8 !important; color: #17684A !important; }
+.badge.bg-danger    { background-color: #FBE4E4 !important; color: #9B2C2C !important; }
+.badge.bg-warning   { background-color: #FDEFD3 !important; color: #85580F !important; }
+.badge.bg-info      { background-color: #D8F1F5 !important; color: #0B6B7A !important; }
+.badge.bg-secondary { background-color: #E6EAF0 !important; color: #44525F !important; }
+
+/* ---- Links ---- */
+.content-body a:not([class]) { color: #1F63C6; text-decoration-color: rgba(31, 99, 198, .35); text-underline-offset: 3px; }
+.content-body a:not([class]):hover { color: #174A94; }
+
+/* ---- Chat bubbles: user vs assistant differ clearly ---- */
+.chat-bubble.user { background: #1F63C6; }
+.chat-bubble.assistant { border-left-color: #5B4BC4; }
+
+/* ==========================================================================
+   LEGALGPT ICON SYSTEM — CONSISTENT ALIGNMENT AND NAVY HEADING TILES
+   This consolidated section replaces earlier overlapping icon overrides.
+   It keeps semantic colours for status/stat icons and makes shared card
+   heading icon tiles consistently navy with white glyphs.
+   ========================================================================== */
+
+:root {
+    --icon-tile-background: #315B80;
+    --icon-tile-foreground: #FFFFFF;
+}
+
+/* Bootstrap Icons: consistent glyph metrics without changing their meaning. */
+i.bi, .bi {
+    line-height: 1;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+i.bi::before, .bi::before {
+    line-height: 1;
+}
+
+/* Shared icon containers: centre their existing icon without changing
+   their established width, height, background, or surrounding layout. */
+.stat-icon,
+.stat-card .stat-icon,
+.adm-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    border-radius: 10px;
+}
+
+.stat-icon > i,
+.stat-icon > .bi,
+.stat-card .stat-icon > i,
+.stat-card .stat-icon > .bi,
+.adm-ico > i,
+.adm-ico > .bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Shared section/card heading icon tiles.
+   Navy background (#315B80) and white glyph are consistent across sections. */
+body .plan-card-title i.bi,
+body .analysis-card-header i.bi,
+body .cmp-card-title i.bi,
+body .card > .card-header i.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    box-sizing: border-box;
+    margin: 0 8px 0 0;
+    padding: 0;
+    border-radius: 8px;
+    background-color: var(--icon-tile-background) !important;
+    color: var(--icon-tile-foreground) !important;
+    font-size: 1.05rem;
+    line-height: 1;
+    text-align: center;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Section headings that already use flex layout keep their natural gap. */
+.plan-card-title i.bi,
+.analysis-card-header i.bi,
+.cmp-card-title i.bi {
+    margin-right: 0;
+}
+
+/* Sidebar and brand icons: centred in their existing icon column. */
+.sidebar-brand > i,
+.sidebar-nav a > i,
+.logout-link > i,
+.user-name > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.sidebar-nav a > i.bi,
+.logout-link > i.bi {
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
+    text-align: center;
+}
+
+/* Button icons align with button labels; icon-only buttons stay centred. */
+.btn > i.bi,
+.btn > .bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Chat document list and chat heading icons. */
+.chat-doc-item > i.bi,
+.chat-window-title > i.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+.chat-doc-item > i.bi { font-size: 1rem; }
+.chat-window-title > i.bi { font-size: 1.1rem; margin-right: 5px; }
+
+/* Modal title icons remain unboxed but align cleanly with title text. */
+.modal-title > i.bi,
+.modal-title > .bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #315B80;
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-right: 8px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Landing-page feature icons retain their existing size and colour. */
+.feature-card > i.bi {
+    display: inline-block;
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 12px;
+    vertical-align: middle;
+}
+
+/* Upload/dropzone icons keep their existing layout and remain centred by
+   the dropzone's text alignment. */
+.upload-dropzone > i.bi {
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Comparison badge content is centred without changing the badge dimensions. */
+.vs-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Keep the semantic colours already assigned to .icon-blue/.icon-green/
+   .icon-orange/.icon-purple and Bootstrap status utilities. Do not force
+   every icon to white or navy: success, warning, danger and info remain
+   distinguishable throughout the application. */

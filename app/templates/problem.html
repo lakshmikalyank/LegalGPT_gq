@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Legal Problem Solver - LegalGPT{% endblock %}
+
+{% block page_title %}Legal Problem Solver{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/problem.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="mb-1">What's your legal problem?</h4>
+    <p class="text-muted mb-0">
+        Pick a category, describe what happened, and get a practical step-by-step plan
+        with official resources — general information, not legal advice.
+    </p>
+</div>
+
+{% if cloud_ai %}
+<div class="alert alert-info py-2 small mb-3" role="alert">
+    <i class="bi bi-cloud-arrow-up me-1"></i>
+    <strong>Cloud processing:</strong> the text you submit is sent to Groq's cloud
+    AI. Other AI features of this site also send the text they need (your
+    questions and relevant document content) to Groq.
+</div>
+{% elif groq_enabled %}
+<div class="alert alert-info py-2 small mb-3" role="alert">
+    <i class="bi bi-cloud-arrow-up me-1"></i>
+    <strong>Cloud processing:</strong> to generate guidance faster, the text you
+    submit on this page (description and optional fields) is sent to Groq's cloud
+    AI. Nothing else is ever transmitted — no uploaded documents, no chat history,
+    no account data. You can switch back to the fully-local model by setting
+    <code>PROBLEM_SOLVER_PROVIDER=ollama</code> in the server configuration.
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <!-- Guided form -->
+    <div class="col-lg-5">
+        <div class="card-plain p-4">
+            <h6 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Describe your situation</h6>
+
+            <form id="problemForm" novalidate data-min-chars="{{ min_chars }}">
+                <div class="mb-3">
+                    <label class="form-label small" for="problemCategory">Problem Category</label>
+                    <select class="form-select" id="problemCategory">
+                        {% for key, cat in categories.items() %}
+                        <option value="{{ key }}" data-description="{{ cat.description }}">{{ cat.label }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="form-text" id="categoryHint">
+                        {{ categories.values() | map(attribute='description') | first }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small" for="problemDescription">
+                        What happened? <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control" id="problemDescription" rows="6"
+                              placeholder="Example: My landlord is refusing to return my security deposit of ₹25,000 even though I vacated on 1st March and returned the keys..."
+                              maxlength="6000"></textarea>
+                    <div class="form-text">
+                        At least {{ min_chars }} characters. Mention dates, people involved and what you want.
+                        <span id="charCount" class="float-end">0 chars</span>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label small" for="problemState">State / Territory</label>
+                        <input type="text" class="form-control" id="problemState"
+                               placeholder="e.g. Maharashtra" maxlength="200">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label small" for="problemDates">Key Dates / Deadlines</label>
+                        <input type="text" class="form-control" id="problemDates"
+                               placeholder="e.g. vacated 1 Mar 2026" maxlength="300">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small" for="problemGoal">What do you want to achieve?</label>
+                    <input type="text" class="form-control" id="problemGoal"
+                           placeholder="e.g. recover my deposit without going to court" maxlength="500">
+                </div>
+
+                <div id="problemFormError" class="alert alert-danger d-none py-2" role="alert"></div>
+
+                <button type="submit" class="btn btn-primary w-100" id="solveBtn">
+                    <i class="bi bi-signpost-split me-1"></i> Get Next Steps
+                </button>
+            </form>
+        </div>
+
+        <!-- Recent plans -->
+        <div class="card-plain p-4 mt-4">
+            <h6 class="mb-3"><i class="bi bi-clock-history me-2"></i>Recent Plans</h6>
+            <div class="history-list" id="historyList">
+                {% for solve in recent_solves %}
+                <button type="button" class="history-item" data-solve-id="{{ solve.id }}">
+                    <span class="history-cat">{{ categories.get(solve.category, {}).get('label', solve.category) }}</span>
+                    <span class="history-desc">{{ solve.description[:90] }}{% if solve.description|length > 90 %}…{% endif %}</span>
+                    <span class="history-date">{{ solve.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+                </button>
+                {% else %}
+                <p class="text-muted small mb-0">
+                    Plans you generate are saved here so you can reopen them later.
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Result panel -->
+    <div class="col-lg-7">
+        <div class="card-plain p-4">
+            <div id="problemLoading" class="text-center text-muted py-5 d-none">
+                <div class="spinner-border mb-3"></div>
+                <p class="mb-0">Working out practical next steps...</p>
+                <p class="mb-0 small" id="problemLoadingStatus"></p>
+                <p class="small text-muted mb-0 mt-1">
+                    {% if cloud_ai or groq_enabled %}The AI{% else %}The local AI model{% endif %} may need a minute or two — you'll see progress here.
+                </p>
+            </div>
+
+            <div id="problemError" class="text-center text-danger py-5 d-none">
+                <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
+                <p class="mt-2 mb-3" id="problemErrorMessage"></p>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="retrySolveBtn">Try again</button>
+            </div>
+
+            <div id="problemEmpty" class="text-center text-muted py-5">
+                <i class="bi bi-signpost-split" style="font-size: 2.2rem;"></i>
+                <p class="mt-2 mb-0">Your step-by-step plan will appear here.</p>
+            </div>
+
+            <div id="problemResult" class="d-none"></div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/problem.js') }}"></script>
+{% endblock %}

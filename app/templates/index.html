@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}LegalGPT - AI Legal and Government Document Assistant{% endblock %}
+
+{% block auth_content %}
+<div class="landing-hero">
+    <div class="landing-nav">
+        <div class="auth-brand" style="color:#fff;">
+            <i class="bi bi-shield-check"></i>
+            <span>LegalGPT</span>
+        </div>
+        <div class="landing-nav-actions">
+            <a href="{{ url_for('auth.admin_login') }}" class="btn btn-outline-light btn-sm">Admin Login</a>
+            <a href="{{ url_for('auth.admin_register') }}" class="btn btn-outline-light btn-sm">Admin Register</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-sm">Log In</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </div>
+
+    <div class="landing-content">
+        <h1>Your AI-Powered Legal &amp; Government Document Assistant</h1>
+        <p>
+            Upload contracts, notices, and government forms. Ask questions in plain
+            language and get instant answers grounded in your own documents — with
+            the exact source lines shown. Analyse risk, plan your next steps, and
+            generate legal documents in minutes.
+        </p>
+        <div class="mt-4">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">
+                <i class="bi bi-rocket-takeoff"></i> Create Free Account
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">
+                Log In
+            </a>
+        </div>
+        <p class="hero-note">
+            <i class="bi bi-lock"></i>
+            {% if cloud_ai %}AI features are processed by Groq's cloud service — your questions
+            and relevant document text are sent to Groq.{% else %}Runs on a local AI model (Qwen via Ollama) — your document excerpts are
+            not sent to an external AI service.{% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- Feature grid -->
+<div class="landing-features">
+    <div class="container py-5">
+        <h3 class="text-center mb-1">Everything you need to work with legal documents</h3>
+        <p class="text-center text-muted mb-4">Real tools for reading, checking, planning and drafting.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-chat-dots-fill"></i>
+                    <h5>Document Chat with Citations</h5>
+                    <p>Upload a PDF, DOCX or image and ask questions in plain language.
+                       Answers quote the exact lines from your document that support them,
+                       so you can verify every statement yourself.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-shield-exclamation"></i>
+                    <h5>Document Analyzer &amp; Risk Review</h5>
+                    <p>Get a structured breakdown of any document: key dates, people,
+                       obligations and clauses — plus review flags that highlight clauses
+                       you may want to look at more closely, in 11 Indian languages.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-signpost-split-fill"></i>
+                    <h5>Legal Problem Solver</h5>
+                    <p>Describe your situation — consumer, cyber, banking, family,
+                       property and more — and receive a practical step-by-step plan,
+                       an evidence checklist, and verified official government links.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <h5>Advanced Document Generation</h5>
+                    <p>Generate Legal Notices, NDAs, Rental Agreements, Complaint
+                       Letters and Affidavits — optionally drafted by the AI, fully
+                       editable by you, and exported as PDF or DOCX.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-files"></i>
+                    <h5>Document Comparison</h5>
+                    <p>Compare two versions of a contract or notice side by side: every
+                       added, removed and modified line is highlighted, with an AI summary
+                       of what changed and a downloadable PDF report.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <i class="bi bi-search"></i>
+                    <h5>Advocate Directory</h5>
+                    <p>Search advocates by city, specialization and years of experience
+                       when a matter needs a qualified professional.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="container py-5">
+    <h3 class="text-center mb-4">How it works</h3>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="step-card">
+                <span class="step-number">1</span>
+                <h5>Upload your document</h5>
+                <p class="text-muted mb-0">PDF, DOCX or JPG. It is indexed {% if cloud_ai %}on our server{% else %}on this machine{% endif %}
+                   and stays in your private account.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <span class="step-number">2</span>
+                <h5>Ask, analyse or compare</h5>
+                <p class="text-muted mb-0">Chat with citations, run a full analysis with
+                   risk flags, or diff two versions of the same document.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <span class="step-number">3</span>
+                <h5>Plan and draft</h5>
+                <p class="text-muted mb-0">Get a next-step plan for your problem, or draft
+                   and export a document you can review and edit before use.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Disclaimer + footer -->
+<div class="landing-footer">
+    <div class="container py-4">
+        <p class="disclaimer-text mb-2">
+            <i class="bi bi-info-circle-fill me-1"></i>
+            <strong>Important:</strong> LegalGPT provides AI-generated general
+            information, not legal advice. It does not replace a qualified advocate.
+            Always verify important information and consult a licensed lawyer for
+            decisions about your specific situation.
+        </p>
+        <p class="text-muted small mb-0">
+            LegalGPT · {% if cloud_ai %}AI powered by Groq (cloud){% else %}Works entirely on your machine with a local AI model{% endif %} ·
+            <a href="{{ url_for('auth.register') }}" class="link-secondary">Create an account</a> ·
+            <a href="{{ url_for('auth.admin_login') }}" class="link-secondary">Admin Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .landing-hero {
+        background: linear-gradient(135deg, #111827 0%, #312e81 100%);
+        min-height: 480px;
+        color: #fff;
+        padding: 24px 40px;
+    }
+    .landing-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 60px;
+    }
+    .landing-nav-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+    .landing-content {
+        max-width: 680px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    .landing-content h1 {
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+    .landing-content p {
+        color: #d1d5db;
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+    .landing-content .hero-note {
+        margin-top: 26px;
+        font-size: 0.85rem;
+        color: #a5b4fc;
+    }
+    .landing-features {
+        background: var(--bg-light);
+    }
+    .feature-card {
+        background: #fff;
+        border-radius: var(--card-radius);
+        border: 1px solid #eef0f4;
+        padding: 28px 22px;
+        height: 100%;
+        text-align: center;
+    }
+    .feature-card i {
+        font-size: 2rem;
+        color: var(--sidebar-accent);
+        margin-bottom: 14px;
+        display: block;
+    }
+    .feature-card h5 {
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .feature-card p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+        line-height: 1.55;
+    }
+    .step-card {
+        background: #fff;
+        border: 1px solid #eef0f4;
+        border-radius: var(--card-radius);
+        padding: 24px 22px 20px;
+        height: 100%;
+        position: relative;
+    }
+    .step-card h5 {
+        font-weight: 600;
+        margin: 10px 0 8px;
+    }
+    .step-card p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--sidebar-accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+    .landing-footer {
+        background: var(--bg-light);
+        border-top: 1px solid #eef0f4;
+    }
+    .disclaimer-text {
+        font-size: 0.85rem;
+        color: #6b7280;
+        line-height: 1.6;
+    }
+    .disclaimer-text i {
+        color: var(--sidebar-accent);
+    }
+    @media (max-width: 576px) {
+        .landing-hero {
+            padding: 20px;
+        }
+        .landing-content h1 {
+            font-size: 1.75rem;
+        }
+        .landing-nav {
+            margin-bottom: 30px;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .landing-nav-actions {
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}

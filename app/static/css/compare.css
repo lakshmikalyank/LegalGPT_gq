@@ -1,0 +1,318 @@
+/* ==========================================================================
+   LegalGPT - Document Comparison Styles
+   ========================================================================== */
+
+.vs-badge {
+    background-color: #EAF0F6;
+    border: 1px solid #C5D3E0;
+    color: #264A68;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Stats row */
+.cmp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.cmp-stat {
+    background-color: #F5F7FA;
+    border: 1px solid #E3E8EE;
+    border-radius: 8px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.cmp-stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #202D3B;
+}
+
+.cmp-stat-label {
+    font-size: 0.75rem;
+    color: #687586;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+.cmp-stat-added .cmp-stat-value { color: #2F6B4F; }
+.cmp-stat-removed .cmp-stat-value { color: #A63D40; }
+.cmp-stat-modified .cmp-stat-value { color: #264A68; }
+
+/* Cards */
+#compareResult {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cmp-card {
+    border: 1px solid #E3E8EE;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.cmp-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    background-color: #F5F7FA;
+    border-bottom: 1px solid #E3E8EE;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #202D3B;
+}
+
+.cmp-card-body {
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+.cmp-count-badge {
+    margin-left: auto;
+    background-color: #EAF0F6;
+    color: #264A68;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 9px;
+}
+
+/* AI summary */
+.cmp-ai-card { border-color: #C5D3E0; }
+
+.cmp-overall {
+    font-size: 0.9rem;
+    color: #33414F;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+.cmp-sig-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #E3E8EE;
+}
+
+.cmp-sig-item:last-child { border-bottom: none; }
+
+.cmp-sig-change {
+    font-weight: 600;
+    color: #202D3B;
+    font-size: 0.87rem;
+    margin-bottom: 2px;
+}
+
+.cmp-sig-text {
+    font-size: 0.85rem;
+    color: #687586;
+    line-height: 1.55;
+}
+
+.cmp-recommendation {
+    background-color: #EEF6F1;
+    border: 1px solid #BFDCCB;
+    color: #2F6B4F;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+/* Fallback note when AI is unavailable */
+.cmp-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #FBF5E6;
+    border: 1px solid #E8D6A5;
+    border-radius: 6px;
+    padding: 11px 13px;
+    font-size: 0.84rem;
+    color: #7A5A1E;
+    line-height: 1.5;
+}
+
+/* Change entries */
+.cmp-change {
+    border: 1px solid #E3E8EE;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background-color: #F8FAFC;
+}
+
+.cmp-change-added { background-color: #EEF6F1; border-color: #BFDCCB; }
+.cmp-change-removed { background-color: #FBEEEE; border-color: #EBC9C9; }
+.cmp-change-modified { background-color: #EAF0F6; border-color: #C5D3E0; }
+
+.cmp-change-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    padding: 1px 9px;
+    border-radius: 4px;
+}
+
+.cmp-change-added .cmp-change-badge { background-color: #E3F1E8; color: #2F6B4F; }
+.cmp-change-removed .cmp-change-badge { background-color: #F8E6E6; color: #A63D40; }
+.cmp-change-modified .cmp-change-badge { background-color: #DCE6F0; color: #264A68; }
+
+.cmp-line {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #33414F;
+    word-break: break-word;
+    padding: 1px 0;
+}
+
+.cmp-line-before { color: #A63D40; }
+.cmp-line-after { color: #2F6B4F; }
+
+.cmp-truncated {
+    font-size: 0.82rem;
+    color: #7A5A1E;
+    background-color: #FBF5E6;
+    border: 1px solid #E8D6A5;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+/* Disclaimer */
+.cmp-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #F5F7FA;
+    border: 1px dashed #C5D3E0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #687586;
+    line-height: 1.5;
+}
+
+.cmp-disclaimer i { margin-top: 1px; }
+
+@media (max-width: 576px) {
+    .cmp-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Visual refinement ---- */
+.cmp-card {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border);
+}
+
+.cmp-card-title {
+    color: var(--navy-900);
+}
+
+.cmp-stat-value {
+    color: var(--navy-900);
+}
+
+.cmp-stat-label {
+    letter-spacing: 0.02em;
+}
+
+.cmp-line-before {
+    background-color: rgba(166, 61, 64, 0.06);
+}
+
+.cmp-line-after {
+    background-color: rgba(47, 107, 79, 0.07);
+}
+
+.cmp-disclaimer {
+    border-color: var(--gold-500);
+    background-color: var(--gold-50);
+}
+
+/* ---- Comparison-result polish ---- */
+.cmp-card {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(20, 38, 61, 0.055);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+    animation: legalgpt-soft-enter 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.cmp-stat {
+    border-radius: 10px;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.vs-badge,
+.cmp-count-badge,
+.cmp-change-badge {
+    border-radius: 999px;
+}
+
+.cmp-change {
+    border-radius: 8px;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.cmp-disclaimer,
+.cmp-note,
+.cmp-truncated,
+.cmp-recommendation {
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmp-card,
+    .cmp-stat,
+    .cmp-change { animation: none; transition: none; }
+}
+
+
+/* ==========================================================================
+   Compare: clear added / removed / modified semantics
+   ========================================================================== */
+.cmp-stat { border-radius: 10px; box-shadow: 0 1px 3px rgba(15, 32, 56, .07); transition: box-shadow 150ms ease, transform 150ms ease; }
+.cmp-stat:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 32, 56, .10); }
+.cmp-stat-value { font-weight: 700; }
+.cmp-stat-added .cmp-stat-value    { color: #2F6B4F; }
+.cmp-stat-removed .cmp-stat-value  { color: #A63D40; }
+.cmp-stat-modified .cmp-stat-value { color: #7A5A1E; }
+.cmp-card { border-radius: 10px; border: 1px solid #DDE3EA; box-shadow: 0 1px 3px rgba(15, 32, 56, .07); overflow: hidden; }
+.cmp-card-title { background: #F0F4F8; font-weight: 600; color: #14263D; }
+.cmp-ai-card { background: #F4F7FA; border: 1px solid #C5D3E0; }
+.cmp-change { border-radius: 8px; }
+.cmp-change-badge { border-radius: 6px; font-weight: 700; }
+.cmp-change-added .cmp-change-badge    { background: #EEF6F1; color: #2F6B4F; border: 1px solid #BFDCCB; }
+.cmp-change-removed .cmp-change-badge  { background: #FBEEEE; color: #A63D40; border: 1px solid #EBC9C9; }
+.cmp-change-modified .cmp-change-badge { background: #FBF5E6; color: #7A5A1E; border: 1px solid #E8D6A5; }
+.cmp-line-before { border-radius: 6px; background: #FBEEEE; }
+.cmp-line-after  { border-radius: 6px; background: #EEF6F1; }
+.cmp-recommendation { border-radius: 8px; background: #E4F0EF; border: 1px solid #BCD9D6; }
+.cmp-disclaimer { border-radius: 8px; }
+
+
+/* ---- Compare: clear semantic colour bars ---- */
+.cmp-stat { border-top: 3px solid var(--c-compare); }
+.cmp-stat-added    { border-top-color: var(--c-ok); }
+.cmp-stat-removed  { border-top-color: var(--c-risk); }
+.cmp-stat-modified { border-top-color: #D4A33A; }
+.cmp-change-added    { border-left: 4px solid var(--c-ok); }
+.cmp-change-removed  { border-left: 4px solid var(--c-risk); }
+.cmp-change-modified { border-left: 4px solid #D4A33A; }
+.vs-badge { background: var(--c-compare); color: #fff; animation: none; box-shadow: 0 4px 10px rgba(74, 90, 138, .35); }

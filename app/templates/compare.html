@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Documents - LegalGPT{% endblock %}
+
+{% block page_title %}Compare Documents{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="mb-1">Compare two versions of a document</h4>
+    <p class="text-muted mb-0">
+        Pick two of your uploads — for example an original contract and its revised draft —
+        to see exactly what changed, grouped by added, removed and modified text.
+    </p>
+</div>
+
+{% if documents|length < 2 %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle me-1"></i>
+    You need at least two processed documents to compare.
+    <a href="{{ url_for('chat.chat_page') }}" class="alert-link">Upload another document</a> first.
+</div>
+{% else %}
+
+<div class="card-plain p-4 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small" for="docA">Version A (earlier / original)</label>
+            <select class="form-select" id="docA">
+                {% for doc in documents %}
+                <option value="{{ doc.id }}" {% if loop.index0 == 0 %}selected{% endif %}>
+                    {{ doc.original_filename }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 text-center">
+            <div class="vs-badge"><i class="bi bi-arrow-left-right"></i> VS</div>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label small" for="docB">Version B (later / revised)</label>
+            <select class="form-select" id="docB">
+                {% for doc in documents %}
+                <option value="{{ doc.id }}" {% if loop.index0 == 1 %}selected{% endif %}>
+                    {{ doc.original_filename }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div id="compareFormError" class="alert alert-danger d-none py-2 mt-3 mb-0" role="alert"></div>
+
+    <div class="d-flex gap-2 mt-3">
+        <button type="button" class="btn btn-primary flex-fill" id="compareBtn">
+            <i class="bi bi-files me-1"></i> Compare Documents
+        </button>
+        <button type="button" class="btn btn-outline-secondary flex-fill d-none" id="reportBtn">
+            <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF Report
+        </button>
+    </div>
+</div>
+
+<div class="card-plain p-4" id="comparePanel">
+    <div id="compareLoading" class="text-center text-muted py-5 d-none">
+        <div class="spinner-border mb-3"></div>
+        <p class="mb-0">Comparing documents...</p>
+    </div>
+
+    <div id="compareError" class="text-center text-danger py-5 d-none">
+        <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
+        <p class="mt-2 mb-0" id="compareErrorMessage"></p>
+    </div>
+
+    <div id="compareEmpty" class="text-center text-muted py-5">
+        <i class="bi bi-arrow-left-right" style="font-size: 2.2rem;"></i>
+        <p class="mt-2 mb-0">Your comparison will appear here.</p>
+    </div>
+
+    <div id="compareResult" class="d-none"></div>
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}

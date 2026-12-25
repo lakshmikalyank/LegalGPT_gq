@@ -1,0 +1,42 @@
+/* ==========================================================================
+   LegalGPT - Dashboard Page Styles
+   (Base card/stat styles moved to style.css so every page shares them;
+    this file keeps dashboard-only enhancements.)
+   ========================================================================== */
+
+/* Quick action links on the dashboard */
+.card-plain a.card-plain,
+a.card-plain:hover {
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+a.card-plain:hover {
+    box-shadow: 0 4px 12px rgba(20, 38, 61, 0.10);
+    transform: translateY(-1px);
+}
+/* ---- Dashboard quick-action finish ---- */
+a.card-plain {
+    border-radius: 10px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+a.card-plain:hover {
+    border-color: #C8D5E1;
+    box-shadow: 0 8px 20px rgba(20, 38, 61, 0.12);
+    transform: translateY(-2px);
+}
+
+a.card-plain:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.card-plain { transition: none; }
+    a.card-plain:hover,
+    a.card-plain:active { transform: none; }
+}
+
+
+/* ---- Dashboard: professional quick actions ---- */
+a.card-plain { text-decoration: none; border-radius: 10px; border-left: 4px solid transparent; }
+a.card-plain:hover { border-left-color: #B8975A; border-color: #C8D5E1; box-shadow: 0 8px 20px rgba(15, 32, 56, .12); transform: translateY(-2px); }

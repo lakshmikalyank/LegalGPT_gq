@@ -1,0 +1,143 @@
+/* LegalGPT admin pages - same palette as the landing page:
+   navy-to-indigo gradient, indigo accent #315B80, white cards. */
+   .adm{--ac:#315B80;--ach:#264A68;--navy:#14263D;--tx:#202D3B;--mu:#687586;--bd:#DDE3EA;--light:#F5F7FA;
+    position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;z-index:1;
+    background:linear-gradient(160deg,#14263D 0%,#1B304A 100%);color:#fff;
+    font-family:'Inter','Manrope','Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+   .adm *{box-sizing:border-box}
+   .adm a{text-decoration:none}
+   .adm-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;position:relative}
+   .adm-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;color:#fff!important}
+   .adm-brand i{color:#B69A61}
+   .adm-links{display:flex;gap:10px;margin-left:auto}
+   .adm-links a{color:#fff;border:1px solid rgba(255,255,255,.7);padding:6px 14px;border-radius:6px;font-size:.88rem}
+   .adm-links a:hover{background:#fff;color:var(--navy)}
+   .adm-menu{display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);width:38px;height:38px;border-radius:6px;font-size:1.2rem}
+   .adm-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+   .adm-card{width:100%;max-width:440px;background:#fff;color:var(--tx);border-radius:10px;padding:36px 34px;box-shadow: 0 12px 32px rgba(10, 20, 35, 0.28)}
+   .adm-ico{width:52px;height:52px;margin:0 auto 14px;display:grid;place-items:center;border-radius:8px;background:#EAF0F6;color:var(--ac);font-size:1.4rem}
+   .adm h1{margin:0;text-align:center;font-size:1.6rem;font-weight:700;color:var(--navy)}
+   .adm-sub{margin:6px 0 22px;text-align:center;color:var(--mu);font-size:.92rem}
+   .adm label{display:block;margin:14px 0 6px;font-size:.9rem;font-weight:600;color:var(--tx)}
+   .adm input{width:100%;padding:11px 14px;background:#fff;color:var(--tx);border:1px solid #C9D1DA;border-radius:6px;font-size:1rem}
+   .adm input::placeholder{color:#7A8696}
+   .adm input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(49,91,128,.2)}
+   .adm input.invalid{border-color:#A63D40}
+   .adm-pw{position:relative}.adm-pw input{padding-right:44px}
+   .adm-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mu);cursor:pointer;padding:8px}
+   .adm-btn{width:100%;margin-top:22px;padding:12px;background:var(--ac);color:#fff;border:0;border-radius:6px;font-size:1rem;font-weight:600;cursor:pointer}
+   .adm-btn:hover{background:var(--ach)}.adm-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+   .adm-btn i{margin-right:8px}
+   .adm-note{margin:18px 0 0;text-align:center;color:var(--mu);font-size:.9rem}.adm-note.alt{margin-top:8px}
+   .adm-note a{color:var(--ac)}.adm-note a:hover{text-decoration:underline}
+   .adm-msg{width:100%;max-width:440px;padding:11px 14px;margin-bottom:14px;border-radius:6px;font-size:.92rem;background:#fff}
+   .adm-msg[hidden]{display:none}
+   .adm-card .adm-msg{max-width:none}
+   .adm-msg.danger{background:#FBEEEE;border:1px solid #EBC9C9;color:#A63D40}
+   .adm-msg.success{background:#EEF6F1;border:1px solid #BFDCCB;color:#2F6B4F}
+   .adm-msg.info,.adm-msg.warning{background:#EAF0F6;border:1px solid #C5D3E0;color:#1F3B55}
+   .adm-foot{background:var(--light);border-top:1px solid #E3E8EE;padding:22px;color:var(--mu);text-align:center;font-size:.85rem}
+   .adm-foot a{color:var(--mu);margin:0 10px}.adm-foot a:hover{color:var(--ac)}.adm-foot p{margin:8px 0 0}
+   @media(max-width:720px){
+    .adm-nav{padding:16px 20px}.adm-menu{display:block;margin-left:auto}
+    .adm-links{display:none;position:absolute;top:100%;left:20px;right:20px;margin:0;flex-direction:column;gap:8px;background:#1B304A;padding:12px;border-radius:6px;z-index:5}
+    .adm-links.open{display:flex}.adm-card{padding:28px 22px}}
+
+   /* refinement: admin pages share the navy identity; warning gets its own amber tone */
+   .adm-msg.warning{background:#FBF5E6;border:1px solid #E8D6A5;color:#7A5A1E}
+   .adm-btn{letter-spacing:.005em}
+   .adm-btn:disabled{opacity:.65;cursor:not-allowed}
+   .adm-card{box-shadow:inset 0 3px 0 #B69A61,0 12px 32px rgba(10,20,35,.28)}
+   .adm-links a:focus-visible,.adm-menu:focus-visible,.adm-eye:focus-visible{outline:2px solid #B69A61;outline-offset:2px}
+/* ---- Subtle motion and finish ---- */
+.adm-card {
+    border-radius: 12px;
+    animation: adm-card-enter 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.adm-ico {
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.adm-links a,
+.adm-menu,
+.adm-eye,
+.adm-btn,
+.adm input,
+.adm-note a,
+.adm-foot a {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+                box-shadow 180ms ease, transform 180ms ease;
+}
+
+.adm-links a,
+.adm-menu {
+    border-radius: 8px;
+}
+
+.adm input {
+    border-radius: 8px;
+}
+
+.adm input:focus {
+    box-shadow: 0 0 0 3px rgba(49, 91, 128, 0.16);
+}
+
+.adm-btn {
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(20, 38, 61, 0.12);
+}
+
+.adm-btn:hover:not(:disabled) {
+    box-shadow: 0 5px 12px rgba(20, 38, 61, 0.18);
+}
+
+.adm-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.adm-msg {
+    border-radius: 8px;
+}
+
+@keyframes adm-card-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adm-card { animation: none; }
+    .adm-links a,
+    .adm-menu,
+    .adm-eye,
+    .adm-btn,
+    .adm input,
+    .adm-note a,
+    .adm-foot a { transition: none; }
+}
+
+
+/* ==========================================================================
+   Admin auth: refined and sober
+   ========================================================================== */
+.adm { background: linear-gradient(160deg, #0F2038 0%, #1B304A 100%); }
+.adm-brand i { color: #B8975A; }
+.adm-links a { border-radius: 6px; transition: background-color 150ms ease, color 150ms ease; }
+.adm-card { border-radius: 12px; border-top: 4px solid #B8975A; box-shadow: 0 16px 40px rgba(5, 12, 24, .35); animation: adm-in 320ms cubic-bezier(.2,.7,.3,1) both; }
+.adm-ico { border-radius: 10px; background: #EAF0F6; color: #264A68; }
+.adm input { border-radius: 8px; transition: border-color 150ms, box-shadow 150ms; }
+.adm input:focus { border-color: #2F5F8F; box-shadow: 0 0 0 3px rgba(47, 95, 143, .22); }
+.adm-btn { border-radius: 8px; background: #264A68; color: #fff; border: 0; transition: background-color 150ms, box-shadow 150ms; }
+.adm-btn:hover:not(:disabled) { background: #1B3A55; box-shadow: 0 6px 14px rgba(15, 32, 56, .25); }
+@keyframes adm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .adm-card { animation: none; } }
+
+
+/* ---- Admin area looks different from the user area: authority = charcoal + gold ---- */
+.adm { background: linear-gradient(160deg, #1A2230 0%, #2B2F3C 100%); }
+.adm-card { border-top-color: #D4A33A; }
+.adm-ico { background: #FBF3DE; color: #9A7B3F; }
+.adm-btn { background: #9A7B3F; }
+.adm-btn:hover:not(:disabled) { background: #7F6431; }
+.adm h1 { color: #1A2230; }

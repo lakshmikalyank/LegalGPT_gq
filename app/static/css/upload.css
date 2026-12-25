@@ -1,0 +1,71 @@
+/* ==========================================================================
+   LegalGPT - Document Upload Dropzone Styles
+   (shared by the chat page and the uploads management page)
+   ========================================================================== */
+
+.upload-dropzone {
+    border: 2px dashed #C5D3E0;
+    background-color: #F5F7FA;
+    border-radius: 8px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    background-color: #EAF0F6;
+    border-color: var(--sidebar-accent);
+}
+
+.upload-dropzone i {
+    color: var(--sidebar-accent);
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    box-shadow: var(--shadow-sm);
+}
+/* ---- Upload dropzone interaction polish ---- */
+.upload-dropzone {
+    border-radius: 12px;
+    transition: background-color 190ms ease, border-color 190ms ease,
+                box-shadow 190ms ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    background-color: #EEF3F7;
+    border-color: var(--blue-600, var(--sidebar-accent));
+    box-shadow: 0 6px 16px rgba(20, 38, 61, 0.09);
+}
+
+.upload-dropzone:focus-visible {
+    outline: 2px solid var(--blue-600, var(--sidebar-accent));
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .upload-dropzone { transition: none; }
+}
+
+
+/* ---- Upload: clear drop-target feedback ---- */
+.upload-dropzone { border: 2px dashed #A9BCD0; background: #F7F9FC; border-radius: 12px; padding: 40px 20px; }
+.upload-dropzone i { transition: transform 180ms ease; }
+.upload-dropzone:hover, .upload-dropzone.dragover { border-color: #2F5F8F; background: #EEF3F8; box-shadow: 0 6px 16px rgba(15, 32, 56, .08); }
+.upload-dropzone.dragover { border-style: solid; }
+.upload-dropzone.dragover i { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .upload-dropzone i { transition: none; } }
+
+
+/* ---- Upload: teal = bring something in ---- */
+.upload-dropzone { border-color: #7CC6D1; background: #F2FAFB; }
+.upload-dropzone i {
+    font-size: 2.2rem !important;
+    color: #0E8A9E !important;
+    line-height: 1;
+    display: inline-block;
+}
+.upload-dropzone:hover, .upload-dropzone.dragover { border-color: #0E8A9E; background: #E3F5F8; }

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - LegalGPT{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_auth.css') }}">{% endblock %}
+{% block auth_content %}
+<div class="adm">
+  <header class="adm-nav">
+    <a class="adm-brand" href="{{ url_for('auth.index') }}"><i class="bi bi-shield-check"></i>LegalGPT</a>
+    <nav class="adm-links" id="admLinks">
+      <a href="{{ url_for('auth.index') }}">Home</a>
+      <a href="{{ url_for('auth.login') }}">Login</a>
+      <a href="{{ url_for('auth.register') }}">Register</a>
+      <a href="{{ url_for('auth.admin_login') }}">Admin Login</a>
+    </nav>
+    <button class="adm-menu" id="admMenu" type="button" aria-label="Open menu"><i class="bi bi-list"></i></button>
+  </header>
+  <main class="adm-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="adm-msg {{ category }}" role="alert">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <section class="adm-card">
+      <div class="adm-ico"><i class="bi bi-shield-lock-fill"></i></div>
+      <h1>Admin Login</h1>
+      <p class="adm-sub"><i class="bi bi-shield-lock"></i> Existing administrators only &middot; no secret key needed</p>
+      <form method="POST" action="{{ url_for('auth.admin_login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="admin@hospital.com" required autofocus autocomplete="email">
+      <label for="password">Password</label>
+      <div class="adm-pw"><input id="password" name="password" type="password" required autocomplete="current-password">
+        <button type="button" class="adm-eye" data-target="password" aria-label="Show or hide"><i class="bi bi-eye"></i></button></div>
+      <button class="adm-btn" type="submit"><i class="bi bi-box-arrow-in-right"></i>Log in</button>
+      </form>
+      <p class="adm-note">New admin? <a href="{{ url_for('auth.admin_register') }}">Admin Registration</a></p>
+    </section>
+  </main>
+  <footer class="adm-foot">
+    <a href="{{ url_for('auth.index') }}">Home</a><a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}">Register</a><a href="{{ url_for('auth.admin_login') }}">Admin Login</a>
+    <p>&copy; 2026 LegalGPT. All rights reserved.</p>
+  </footer>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/admin_register.js') }}"></script>{% endblock %}

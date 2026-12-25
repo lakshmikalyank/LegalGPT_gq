@@ -1,0 +1,311 @@
+/* ==========================================================================
+   LegalGPT - Document Analysis Modal Styles
+   (shared by the uploads page and the chat page)
+   ========================================================================== */
+
+   #analysisResults {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.analysis-card {
+    border: 1px solid #E3E8EE;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.analysis-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: #F5F7FA;
+    border-bottom: 1px solid #E3E8EE;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #202D3B;
+}
+
+.analysis-card-body {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: #33414F;
+}
+
+/* Card: Important Dates */
+.date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #E3E8EE;
+}
+
+.date-row:last-child {
+    border-bottom: none;
+}
+
+.date-label {
+    color: #687586;
+    font-size: 0.85rem;
+}
+
+.date-value {
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Card: People Mentioned */
+.person-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #F5F7FA;
+    border: 1px solid #E3E8EE;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 0 6px 8px 0;
+    font-size: 0.85rem;
+}
+
+.person-chip i {
+    color: var(--sidebar-accent);
+}
+
+/* Card: Actions Required */
+.action-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.action-list li {
+    padding: 4px 0;
+}
+
+/* Card: Important Clauses */
+.clause-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.clause-item:last-child {
+    border-bottom: none;
+}
+
+.clause-name {
+    font-weight: 600;
+    color: #202D3B;
+    margin-bottom: 3px;
+}
+
+.clause-explanation {
+    color: #687586;
+    font-size: 0.87rem;
+    line-height: 1.5;
+}
+
+/* Card: Risk Review Flags */
+.risk-flag-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.risk-flag-item:last-child {
+    border-bottom: none;
+}
+
+.risk-flag-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.risk-aspect {
+    font-weight: 600;
+    color: #202D3B;
+}
+
+.risk-badge {
+    flex-shrink: 0;
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.risk-badge.risk-high {
+    background-color: #F8E6E6;
+    color: #A63D40;
+    border: 1px solid #EBC9C9;
+}
+
+.risk-badge.risk-medium {
+    background-color: #F8EFD6;
+    color: #7A5A1E;
+    border: 1px solid #E8D6A5;
+}
+
+.risk-badge.risk-low {
+    background-color: #E3F1E8;
+    color: #2F6B4F;
+    border: 1px solid #BFDCCB;
+}
+
+.risk-explanation {
+    color: #687586;
+    font-size: 0.87rem;
+    line-height: 1.5;
+}
+
+/* Card: Suggested Questions to Ask a Lawyer */
+.question-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.question-list li {
+    padding: 4px 0;
+}
+
+/* Disclaimer strip under the analysis cards */
+.analysis-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #F5F7FA;
+    border: 1px dashed #C5D3E0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #687586;
+    line-height: 1.5;
+}
+
+.analysis-disclaimer i {
+    color: #8A5A0A;
+    font-size: 0.95rem;
+    margin-top: 1px;
+}
+
+.analysis-truncation-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #FBF3E6;
+    border: 1px solid #E8D3AE;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: #7A5420;
+}
+
+.analysis-truncation-warning i {
+    font-size: 1rem;
+    margin-top: 1px;
+}
+
+@media (max-width: 576px) {
+    .date-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+    .date-value {
+        text-align: left;
+    }
+}
+
+#analysisModal .modal-body {
+    min-height: 200px;
+}
+
+
+/* ---- Visual refinement ---- */
+.analysis-card {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border);
+}
+
+.analysis-card-header {
+    color: var(--navy-900);
+}
+
+.analysis-card-body {
+    line-height: 1.6;
+}
+
+.analysis-disclaimer {
+    border-color: var(--gold-500);
+    background-color: var(--gold-50);
+}
+
+/* ---- Result-card polish ---- */
+.analysis-card {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(20, 38, 61, 0.055);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+    animation: legalgpt-soft-enter 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.analysis-card-header {
+    background-color: #F8FAFC;
+}
+
+.person-chip {
+    border-radius: 999px;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.risk-badge {
+    border-radius: 999px;
+}
+
+.analysis-disclaimer,
+.analysis-truncation-warning {
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analysis-card,
+    .person-chip { animation: none; transition: none; }
+}
+
+
+/* ==========================================================================
+   Analysis: structured, report-like
+   ========================================================================== */
+.analysis-card { border-radius: 10px; border: 1px solid #DDE3EA; box-shadow: 0 1px 3px rgba(15, 32, 56, .07); overflow: hidden; }
+.analysis-card-header { background: #F0F4F8; color: #14263D; font-weight: 600; border-bottom: 1px solid #DDE3EA; }
+.person-chip { border-radius: 999px; background: #EAF0F6; border: 1px solid #C5D3E0; color: #264A68; font-weight: 600; }
+.risk-badge { border-radius: 6px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; font-size: .7rem; }
+.risk-badge.risk-high   { background: #FBEEEE; color: #A63D40; border: 1px solid #EBC9C9; }
+.risk-badge.risk-medium { background: #FBF5E6; color: #7A5A1E; border: 1px solid #E8D6A5; }
+.risk-badge.risk-low    { background: #EEF6F1; color: #2F6B4F; border: 1px solid #BFDCCB; }
+.risk-flag-item, .clause-item { border-radius: 8px; transition: background-color 150ms ease; }
+.risk-flag-item:hover, .clause-item:hover { background-color: #F7F9FC; }
+.analysis-disclaimer { border-radius: 8px; background: #F4F7FA; border: 1px solid #DDE3EA; }
+.analysis-truncation-warning { border-radius: 8px; background: #FBF5E6; border-color: #E8D6A5; box-shadow: inset 3px 0 0 #B8975A; }
+
+
+/* ---- Analysis: distinct sub-sections ---- */
+.date-label { color: var(--c-process); font-weight: 600; }
+.clause-name { color: var(--c-insight); font-weight: 700; }
+.risk-flag-item { border-left: 3px solid #E3E8EE; padding-left: 12px; }
+.risk-flag-item:has(.risk-high)   { border-left-color: var(--c-risk); }
+.risk-flag-item:has(.risk-medium) { border-left-color: #D4A33A; }
+.risk-flag-item:has(.risk-low)    { border-left-color: var(--c-ok); }
+
+
+/* Simple Summary heading: high-contrast document icon on the teal square */
+.analysis-card-summary .analysis-card-header i {
+    color: #FFFFFF;
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-right: 0;
+}
