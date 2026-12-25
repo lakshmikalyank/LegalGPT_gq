@@ -169,7 +169,7 @@ def _run_lightweight_migrations(app):
     migrations = []
     if "active" not in user_columns:
         migrations.append(
-            "ALTER TABLE users ADD COLUMN active BOOLEAN NOT NULL DEFAULT 1"
+            "ALTER TABLE users ADD COLUMN active BOOLEAN NOT NULL DEFAULT TRUE"
         )
 
     for statement in migrations:
